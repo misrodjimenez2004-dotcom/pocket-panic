@@ -9,8 +9,9 @@
     "test": "node --experimental-strip-types test.mjs"
   },
   "devDependencies": {
-    "vite": "^7.3.0",
+    "@fontsource/jersey-10": "^5.2.5",
     "typescript": "~5.9.3",
-    "@fontsource/jersey-10": "^5.2.5"
+    "vite": "^7.3.0",
+    "wrangler": "^4.175.0"
   }
 }

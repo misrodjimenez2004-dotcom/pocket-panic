@@ -22,9 +22,27 @@ npm run preview
 
 Open the address printed by Vite. The build type-checks TypeScript and emits a static site in `dist/`. Vite preview is for local verification only. The production service worker needs a secure context such as HTTPS or loopback.
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare Workers
 
-1. Push the game branch to **misrodjimenez2004-dotcom/pocket-panic**. Use `game/pocket-panic` for this version or merge it into `main` first.
+The production target is an assets-only Worker. Merge the game and deployment files into `main` before triggering the production build. A branch containing only a README will fail with npm ENOENT.
+
+In Workers & Pages, connect the **pocket-panic** Worker to **misrodjimenez2004-dotcom/pocket-panic**. In Settings → Builds, use these values.
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Root directory | `/` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Build variable | `NODE_VERSION=22` |
+
+Keep automatic npm installation enabled, including development dependencies. Wrangler reads `wrangler.jsonc` from the repository root and uploads the contents of `./dist`. No Worker script or separate Pages publish step is needed. Cloudflare manages deployment credentials for the connected build.
+
+To check a clean checkout locally, run `npm ci`, `npm test`, `npm run build` and `npx wrangler deploy --dry-run` in that order. Use `npx wrangler dev --local` to test the built assets. After deployment, open the Worker HTTPS URL, check the game, then reload offline. Browser saves remain tied to the original domain.
+
+## Optional Cloudflare Pages deployment
+
+1. Use the merged `main` branch of **misrodjimenez2004-dotcom/pocket-panic**.
 2. In Cloudflare, open **Workers & Pages → Create application → Pages → Connect to Git**. Choose GitHub, authorize the repository and select **pocket-panic**.
 3. Choose the branch containing the game as the production branch. Set the framework preset to **None**. Leave the root directory blank to use the repository root. Set the build command to `npm run build` and the output directory to `dist`.
 4. Set the environment variable `NODE_VERSION` to `22` for production and previews. Keep automatic npm dependency installation enabled. No secrets, Functions or bindings are required.
