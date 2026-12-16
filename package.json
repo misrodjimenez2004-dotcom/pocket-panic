@@ -1,0 +1,16 @@
+{
+  "name": "pocket-panic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types test.mjs"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0",
+    "typescript": "~5.9.3",
+    "@fontsource/jersey-10": "^5.2.5"
+  }
+}
